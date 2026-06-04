@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise Untuk Shely Aulia 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+    color:white;
+    overflow:hidden;
+}
+
+.container{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:900px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    border-radius:30px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 0 40px rgba(0,0,0,.3);
+}
+
+.title{
+    font-family:'Dancing Script',cursive;
+    font-size:4rem;
+    margin-bottom:15px;
+}
+
+.subtitle{
+    font-size:1.3rem;
+    margin-bottom:20px;
+}
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin:30px 0;
+}
+
+.box{
+    width:130px;
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.15);
+}
+
+.box h2{
+    font-size:2.5rem;
+}
+
+.lock{
+    font-size:80px;
+    margin:20px 0;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.1);
+    }
+}
+
+button{
+    margin-top:20px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    font-size:1rem;
+    font-weight:bold;
+}
+
+button:disabled{
+    background:rgba(255,255,255,.25);
+    color:white;
+    cursor:not-allowed;
+}
+
+.activeBtn{
+    background:white;
+    color:#2563eb;
+    cursor:pointer;
+}
+
+.message{
+    margin-top:25px;
+    background:rgba(255,255,255,.08);
+    padding:25px;
+    border-radius:20px;
+    text-align:left;
+}
+
+.hidden{
+    display:none;
+}
+
+.hearts{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    animation:float 10s linear infinite;
+    opacity:.5;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100px);
+    }
+}
+
+.footer{
+    margin-top:25px;
+    opacity:.8;
+}
+
+.birthday{
+    color:#fff;
+    animation:glow 2s infinite;
+}
+
+@keyframes glow{
+    50%{
+        text-shadow:0 0 20px white;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+
+<div class="card">
+
+<h1 class="title" id="mainTitle">
+💙 Birthday Surprise 💙
+</h1>
+
+<p class="subtitle">
+Untuk Shely Aulia
+</p>
+
+<div class="lock">
+🔒
+</div>
+
+<p>
+Surat ini masih terkunci.
+</p>
+
+<p>
+Surat akan terbuka tepat pada hari ulang tahunmu.
+</p>
+
+<div class="countdown">
+
+<div class="box">
+<h2 id="days">0</h2>
+<p>Hari</p>
+</div>
+
+<div class="box">
+<h2 id="hours">0</h2>
+<p>Jam</p>
+</div>
+
+<div class="box">
+<h2 id="minutes">0</h2>
+<p>Menit</p>
+</div>
+
+<div class="box">
+<h2 id="seconds">0</h2>
+<p>Detik</p>
+</div>
+
+</div>
+
+<button id="secretBtn" disabled>
+🔒 Surat Rahasia Terkunci
+</button>
+
+<div id="secretMessage" class="message hidden">
+
+<h2>💌 Untuk Shely Aulia</h2>
+
+<br>
+
+<p>
+Selamat ulang tahun, sayang.
+</p>
+
+<p>
+Hari ini adalah hari spesialmu, dan aku berharap semua kebahagiaan,
+kesuksesan, kesehatan, dan hal-hal baik selalu menyertaimu.
+</p>
+
+<p>
+Terima kasih karena telah hadir dalam hidupku dan menjadi seseorang
+yang begitu berarti.
+</p>
+
+<p>
+Semoga setiap langkahmu selalu dipenuhi kebahagiaan,
+dan semoga kita bisa terus menciptakan banyak kenangan indah bersama.
+</p>
+
+<p>
+Aku bangga memilikimu.
+</p>
+
+<p>
+Aku sayang kamu ❤️
+</p>
+
+<br>
+
+<h3>— Danu Subagyo</h3>
+
+</div>
+
+<div class="footer">
+Dibuat oleh Danu Subagyo untuk Shely Aulia 💙
+</div>
+
+</div>
+</div>
+
+<script>
+
+function showMessage(){
+    document
+    .getElementById("secretMessage")
+    .classList
+    .remove("hidden");
+}
+
+function updateCountdown(){
+
+    const now = new Date();
+
+    const target = new Date(
+        2026,
+        6,
+        10,
+        0,
+        0,
+        0
+    );
+
+    const diff = target - now;
+
+    if(diff <= 0){
+
+        document.getElementById("mainTitle")
+        .innerHTML =
+        "🎂 Happy Birthday Shely Aulia 🎂";
+
+        document.getElementById("mainTitle")
+        .classList.add("birthday");
+
+        const btn =
+        document.getElementById("secretBtn");
+
+        btn.disabled = false;
+
+        btn.classList.add("activeBtn");
+
+        btn.innerHTML =
+        "💌 Buka Surat Rahasia";
+
+        btn.onclick = showMessage;
+
+        return;
+    }
+
+    const days =
+    Math.floor(diff/(1000*60*60*24));
+
+    const hours =
+    Math.floor((diff%(1000*60*60*24))
+    /(1000*60*60));
+
+    const minutes =
+    Math.floor((diff%(1000*60*60))
+    /(1000*60));
+
+    const seconds =
+    Math.floor((diff%(1000*60))
+    /1000);
+
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+const hearts =
+document.getElementById("hearts");
+
+for(let i=0;i<40;i++){
+
+    const heart =
+    document.createElement("div");
+
+    heart.classList.add("heart");
+
+    const icons =
+    ["💙","🤍","✨","⭐"];
+
+    heart.innerHTML =
+    icons[Math.floor(Math.random()*icons.length)];
+
+    heart.style.left =
+    Math.random()*100+"%";
+
+    heart.style.fontSize =
+    (15 + Math.random()*25)+"px";
+
+    heart.style.animationDuration =
+    (6 + Math.random()*8)+"s";
+
+    hearts.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
